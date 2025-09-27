@@ -64,3 +64,5 @@ When you're ready to add GitHub OAuth:
 ## 🎉 **Ready to Use!**
 
 The OAuth authentication system is now fully functional with Google OAuth. Users can sign in, and their data will be properly stored in the database and localStorage. The 400 error has been resolved! 🚀
+
+

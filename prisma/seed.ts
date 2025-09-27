@@ -16,6 +16,8 @@ async function main() {
       icon: "🐍",
       iconBg: "bg-yellow-600",
       description: "Master Python programming from absolute beginner to advanced developer. Learn syntax, data structures, algorithms, and build real-world projects.",
+      price: 500, // 500 coins
+      isFree: false,
       chapters: {
         create: [
           {
@@ -116,6 +118,243 @@ async function main() {
   });
 
   console.log('Seeded Python course:', pythonCourse);
+
+  // Create additional courses
+  const freeCourse = await prisma.course.create({
+    data: {
+      title: "JavaScript Basics - Free Introduction",
+      type: "Course",
+      lessons: 50,
+      rating: "4.7",
+      enrolled: "125,000",
+      duration: "8 hours",
+      lastUpdated: "Sep 2025",
+      icon: "⚡",
+      iconBg: "bg-yellow-500",
+      description: "Learn JavaScript fundamentals completely free. Perfect for beginners starting their coding journey.",
+      price: null,
+      isFree: true,
+      chapters: {
+        create: [
+          {
+            title: "Introduction to JavaScript",
+            description: "What is JavaScript and why is it important?",
+            order: 1,
+            questionType: "qna",
+            question: "What is JavaScript primarily used for?",
+            options: JSON.stringify([
+              "Styling web pages",
+              "Adding interactivity to web pages",
+              "Creating databases",
+              "Managing servers"
+            ]),
+            correctAnswer: 1,
+            solution: "JavaScript is primarily used for adding interactivity to web pages. It runs in the browser and allows you to create dynamic, interactive user experiences."
+          }
+        ]
+      }
+    }
+  });
+
+  const premiumCourse = await prisma.course.create({
+    data: {
+      title: "Advanced React & Next.js Mastery",
+      type: "Course",
+      lessons: 150,
+      rating: "4.9",
+      enrolled: "15,000",
+      duration: "25 hours",
+      lastUpdated: "Sep 2025",
+      icon: "⚛️",
+      iconBg: "bg-blue-600",
+      description: "Master modern React development with Next.js, TypeScript, and advanced patterns. Build production-ready applications.",
+      price: 800, // 800 coins
+      isFree: false,
+      chapters: {
+        create: [
+          {
+            title: "React Fundamentals",
+            description: "Understanding React components and JSX",
+            order: 1,
+            questionType: "coding",
+            question: "Create a simple React component that displays 'Hello World'",
+            solution: "function HelloWorld() {\n  return <h1>Hello World</h1>;\n}\n\nexport default HelloWorld;"
+          }
+        ]
+      }
+    }
+  });
+
+  console.log('Seeded additional courses:', { freeCourse, premiumCourse });
+
+  // Create store items (badges and titles)
+  const storeItems = await Promise.all([
+    // Common badges
+    prisma.storeItem.create({
+      data: {
+        name: "Code Newbie",
+        description: "Your first step into the coding world",
+        price: 50,
+        type: "badge",
+        rarity: "common",
+        icon: "🌱",
+        color: "green"
+      }
+    }),
+    prisma.storeItem.create({
+      data: {
+        name: "Bug Hunter",
+        description: "You've found and fixed your first bug",
+        price: 100,
+        type: "badge",
+        rarity: "common",
+        icon: "🐛",
+        color: "red"
+      }
+    }),
+    prisma.storeItem.create({
+      data: {
+        name: "Loop Master",
+        description: "Master of iterations and loops",
+        price: 150,
+        type: "badge",
+        rarity: "common",
+        icon: "🔄",
+        color: "blue"
+      }
+    }),
+    
+    // Rare badges
+    prisma.storeItem.create({
+      data: {
+        name: "Algorithm Wizard",
+        description: "Solved complex algorithmic challenges",
+        price: 500,
+        type: "badge",
+        rarity: "rare",
+        icon: "🧙‍♂️",
+        color: "purple"
+      }
+    }),
+    prisma.storeItem.create({
+      data: {
+        name: "Data Scientist",
+        description: "Master of data manipulation and analysis",
+        price: 750,
+        type: "badge",
+        rarity: "rare",
+        icon: "📊",
+        color: "cyan"
+      }
+    }),
+    prisma.storeItem.create({
+      data: {
+        name: "API Architect",
+        description: "Built and designed powerful APIs",
+        price: 600,
+        type: "badge",
+        rarity: "rare",
+        icon: "🏗️",
+        color: "orange"
+      }
+    }),
+    
+    // Epic badges
+    prisma.storeItem.create({
+      data: {
+        name: "Machine Learning Guru",
+        description: "Created intelligent systems and models",
+        price: 1500,
+        type: "badge",
+        rarity: "epic",
+        icon: "🤖",
+        color: "pink"
+      }
+    }),
+    prisma.storeItem.create({
+      data: {
+        name: "Cloud Architect",
+        description: "Designed scalable cloud solutions",
+        price: 2000,
+        type: "badge",
+        rarity: "epic",
+        icon: "☁️",
+        color: "sky"
+      }
+    }),
+    
+    // Legendary badges
+    prisma.storeItem.create({
+      data: {
+        name: "Code Deity",
+        description: "The ultimate programming legend",
+        price: 5000,
+        type: "badge",
+        rarity: "legendary",
+        icon: "👑",
+        color: "gold"
+      }
+    }),
+    prisma.storeItem.create({
+      data: {
+        name: "System Overlord",
+        description: "Master of all programming domains",
+        price: 7500,
+        type: "badge",
+        rarity: "legendary",
+        icon: "⚡",
+        color: "yellow"
+      }
+    }),
+    
+    // Titles
+    prisma.storeItem.create({
+      data: {
+        name: "Junior Developer",
+        description: "A title for aspiring developers",
+        price: 200,
+        type: "title",
+        rarity: "common",
+        icon: "💻",
+        color: "blue"
+      }
+    }),
+    prisma.storeItem.create({
+      data: {
+        name: "Senior Developer",
+        description: "A title for experienced developers",
+        price: 1000,
+        type: "title",
+        rarity: "rare",
+        icon: "🚀",
+        color: "purple"
+      }
+    }),
+    prisma.storeItem.create({
+      data: {
+        name: "Tech Lead",
+        description: "A title for technical leaders",
+        price: 2500,
+        type: "title",
+        rarity: "epic",
+        icon: "🎯",
+        color: "red"
+      }
+    }),
+    prisma.storeItem.create({
+      data: {
+        name: "Code Master",
+        description: "The ultimate programming title",
+        price: 5000,
+        type: "title",
+        rarity: "legendary",
+        icon: "🏆",
+        color: "gold"
+      }
+    })
+  ]);
+
+  console.log('Seeded store items:', storeItems.length);
 }
 
 main()

@@ -91,3 +91,5 @@ const testJudge0Direct = async (apiKey) => {
 // Get API key from command line argument
 const apiKey = process.argv[2];
 testJudge0Direct(apiKey);
+
+

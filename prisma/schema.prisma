@@ -29,6 +29,13 @@ model User {
   progress      UserProgress[]
   preferences   UserPreferences?
   
+  // Store and badges
+  purchases     UserPurchase[]
+  badges        UserBadge[]
+  
+  // Course purchases
+  coursePurchases CoursePurchase[]
+  
   @@map("users")
 }
 
@@ -122,11 +129,14 @@ model Course {
   icon        String
   iconBg      String
   description String?
+  price       Int?     // Price in coins (null = free)
+  isFree      Boolean  @default(false)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
   
   chapters    Chapter[]
   progress    UserProgress[]
+  purchases   CoursePurchase[]
   
   @@map("courses")
 }
@@ -150,4 +160,70 @@ model Chapter {
   progress    UserProgress[]
   
   @@map("chapters")
+}
+
+// Store items (badges, etc.)
+model StoreItem {
+  id          String   @id @default(cuid())
+  name        String
+  description String
+  price       Int      // Price in coins
+  type        String   // "badge", "title", "theme", etc.
+  rarity      String   // "common", "rare", "epic", "legendary"
+  icon        String   // Icon/emoji for the item
+  color       String?  // Color theme for the item
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  purchases   UserPurchase[]
+  badges      UserBadge[]
+  
+  @@map("store_items")
+}
+
+// User purchases
+model UserPurchase {
+  id        String   @id @default(cuid())
+  userId    String
+  itemId    String
+  quantity  Int      @default(1)
+  totalCost Int      // Total coins spent
+  createdAt DateTime @default(now())
+  
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  item      StoreItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, itemId])
+  @@map("user_purchases")
+}
+
+// User badges/achievements display
+model UserBadge {
+  id        String   @id @default(cuid())
+  userId    String
+  itemId    String
+  isEquipped Boolean @default(false)
+  createdAt DateTime @default(now())
+  
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  item      StoreItem @relation(fields: [itemId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, itemId])
+  @@map("user_badges")
+}
+
+// Course purchases
+model CoursePurchase {
+  id        String   @id @default(cuid())
+  userId    String
+  courseId  Int
+  price     Int      // Price paid in coins
+  createdAt DateTime @default(now())
+  
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  course    Course   @relation(fields: [courseId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, courseId])
+  @@map("course_purchases")
 }

@@ -63,3 +63,5 @@ JUDGE0_RAPIDAPI_HOST=judge0-ce.p.rapidapi.com
 };
 
 setupEnv();
+
+

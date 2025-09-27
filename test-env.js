@@ -29,3 +29,5 @@ if (allSet) {
 } else {
   console.log('\n⚠️  Some environment variables need to be configured');
 }
+
+

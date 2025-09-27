@@ -14,6 +14,10 @@ interface CourseCardProps {
   lastUpdated: string;
   icon: string;
   iconBg: string;
+  price?: number;
+  isFree: boolean;
+  isOwned: boolean;
+  canAccess: boolean;
 }
 
 const CourseCard = ({ 
@@ -26,7 +30,11 @@ const CourseCard = ({
   duration, 
   lastUpdated, 
   icon, 
-  iconBg 
+  iconBg,
+  price,
+  isFree,
+  isOwned,
+  canAccess
 }: CourseCardProps) => {
   return (
     <Link href={`/courses/${id}`}>
@@ -40,6 +48,16 @@ const CourseCard = ({
           <div className="flex items-center space-x-2 text-gray-400 text-sm mb-3">
             <span className="bg-gray-700 px-2 py-1 rounded text-xs">{type}</span>
             <span>{lessons} lessons</span>
+            {isOwned && (
+              <span className="bg-green-600 text-white px-2 py-1 rounded text-xs font-bold">
+                ✓ PURCHASED
+              </span>
+            )}
+            {isFree && !isOwned && (
+              <span className="bg-blue-600 text-white px-2 py-1 rounded text-xs font-bold">
+                FREE
+              </span>
+            )}
           </div>
           
           {/* Rating */}
@@ -62,8 +80,15 @@ const CourseCard = ({
             </span>
           </div>
           
-          <div className="text-gray-500 text-sm italic">
-            Last updated: {lastUpdated}
+          <div className="flex items-center justify-between">
+            <div className="text-gray-500 text-sm italic">
+              Last updated: {lastUpdated}
+            </div>
+            {price && !isFree && !isOwned && (
+              <div className="text-cyan-400 font-bold text-lg">
+                {price} 💰
+              </div>
+            )}
           </div>
         </div>
         
@@ -89,6 +114,10 @@ interface Course {
   icon: string;
   iconBg: string;
   description?: string;
+  price?: number;
+  isFree: boolean;
+  isOwned: boolean;
+  canAccess: boolean;
 }
 
 const CourseCatalog = () => {
